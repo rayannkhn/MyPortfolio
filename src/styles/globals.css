@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --border: 240 5.9% 90%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --accent: 183 65% 35%;
+    --accent-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --accent: 183 63% 40%;
+    --accent-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply min-h-screen bg-background text-foreground;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--accent) / 0.5);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--accent) / 0.8);
+  }
+}
+
+/* ─── Animated dot-grid background ─────────────────────────── */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    hsl(var(--accent) / 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+}
+.dark .bg-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    hsl(var(--accent) / 0.12) 1px,
+    transparent 1px
+  );
+}
+
+@keyframes drift-grid {
+  0%   { background-position: 0 0; }
+  100% { background-position: 32px 32px; }
+}
+.animate-drift-grid {
+  animation: drift-grid 8s linear infinite;
+}
+
+/* ─── Glow blobs ────────────────────────────────────────────── */
+@keyframes float-blob-1 {
+  0%   { transform: translate(0px,   0px)   scale(1);    }
+  33%  { transform: translate(60px, -70px)  scale(1.12); }
+  66%  { transform: translate(-40px, 35px)  scale(0.9);  }
+  100% { transform: translate(0px,   0px)   scale(1);    }
+}
+@keyframes float-blob-2 {
+  0%   { transform: translate(0px,  0px)   scale(1);    }
+  50%  { transform: translate(-70px, 70px) scale(1.18); }
+  100% { transform: translate(0px,  0px)   scale(1);    }
+}
+@keyframes float-blob-3 {
+  0%   { transform: translate(0px,  0px)   scale(1);    }
+  33%  { transform: translate(-40px,-50px) scale(0.88); }
+  66%  { transform: translate(70px,  45px) scale(1.1);  }
+  100% { transform: translate(0px,  0px)   scale(1);    }
+}
+
+.animate-blob-1 { animation: float-blob-1 22s infinite ease-in-out; }
+.animate-blob-2 { animation: float-blob-2 28s infinite ease-in-out; }
+.animate-blob-3 { animation: float-blob-3 25s infinite ease-in-out; }
+
+/* ─── Shimmer text ──────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 0%   center; }
+  100% { background-position: 200% center; }
+}
+.animate-shimmer { animation: shimmer 5s linear infinite; }
+
+/* ─── Floating particles ────────────────────────────────────── */
+@keyframes particle-rise {
+  0%   { transform: translateY(0)      scale(1);   opacity: 0.6; }
+  80%  { opacity: 0.3; }
+  100% { transform: translateY(-120px) scale(0.4); opacity: 0;   }
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: hsl(var(--accent) / 0.5);
+  animation: particle-rise linear infinite;
+  pointer-events: none;
+}
