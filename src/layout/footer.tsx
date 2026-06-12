@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="relative w-full px-6 pb-10 pt-2 sm:px-14 md:px-20">
       {/* ── CTA card ─────────────────────────────────────── */}
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-accent/25 bg-background/60 backdrop-blur-md shadow-xl dark:bg-zinc-900/60">
+      <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-accent/25 bg-background/60 shadow-xl backdrop-blur-md dark:bg-zinc-900/60">
         {/* subtle inner gradient header strip */}
         <div className="h-1 w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-60" />
 
@@ -40,7 +40,8 @@ export default function Footer() {
 
           {/* headline */}
           <p className="max-w-md text-sm font-medium text-foreground/70 sm:text-base">
-            Open for new opportunities — let&apos;s build something great together.
+            Open for new opportunities — let&apos;s build something great
+            together.
           </p>
 
           {/* CTA button */}
@@ -50,7 +51,9 @@ export default function Footer() {
 
       {/* ── Bottom bar ───────────────────────────────────── */}
       <div className="mx-auto mt-8 flex max-w-7xl flex-col items-center justify-between gap-4 text-center text-xs text-muted-foreground md:flex-row md:text-left">
-        <span>© 2024 Muhammad Rayan · Built with Next.js &amp; Tailwind CSS</span>
+        <span>
+          © 2024 Muhammad Rayan · Built with Next.js &amp; Tailwind CSS
+        </span>
         <div className="flex items-center gap-6">
           <a
             href={siteMetadata.github}

@@ -84,8 +84,12 @@ export default function FloatingParticles() {
 
         // soft glow ring
         const glow = ctx.createRadialGradient(
-          p.x, p.y, 0,
-          p.x, p.y, p.size * 4
+          p.x,
+          p.y,
+          0,
+          p.x,
+          p.y,
+          p.size * 4,
         );
         glow.addColorStop(0, `hsla(${p.hue}, 65%, 60%, 0.25)`);
         glow.addColorStop(1, `hsla(${p.hue}, 65%, 60%, 0)`);

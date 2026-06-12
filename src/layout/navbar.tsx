@@ -46,10 +46,7 @@ export default function Navbar(props: NavbarProps) {
           <ul className="flex gap-2 text-sm font-medium">
             {props.routes.map((_link, index) => {
               return (
-                <li
-                  key={index}
-                  className="my-1"
-                >
+                <li key={index} className="my-1">
                   <Link
                     href={_link.href}
                     className={classNames(

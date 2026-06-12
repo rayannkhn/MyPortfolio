@@ -15,9 +15,9 @@ export default function AboutHero() {
           <FadeUp key="hero-image" duration={0.6}>
             <div className="relative mx-auto flex items-center justify-center px-0 xl:px-16">
               {/* Outer glow ring */}
-              <div className="absolute inset-0 xl:inset-16 rounded-2xl bg-gradient-to-br from-accent via-cyan-400 to-teal-600 opacity-30 blur-2xl" />
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent via-cyan-400 to-teal-600 opacity-30 blur-2xl xl:inset-16" />
               {/* Inner ring border */}
-              <div className="relative rounded-2xl p-[3px] bg-gradient-to-br from-accent via-cyan-400 to-teal-700">
+              <div className="relative rounded-2xl bg-gradient-to-br from-accent via-cyan-400 to-teal-700 p-[3px]">
                 <Image
                   src={heroProfileImg}
                   width={500}
@@ -34,7 +34,7 @@ export default function AboutHero() {
       <div className="sm:1/2 mt-10 w-full lg:w-1/2">
         <AnimatePresence>
           <FadeUp key="title-greeting" duration={0.6}>
-            <h1 className="bg-gradient-to-r from-accent via-cyan-400 to-accent bg-[length:200%_auto] bg-clip-text py-1 text-3xl font-bold text-transparent sm:text-4xl md:text-5xl animate-shimmer dark:from-accent dark:via-cyan-300 dark:to-accent">
+            <h1 className="animate-shimmer bg-gradient-to-r from-accent via-cyan-400 to-accent bg-[length:200%_auto] bg-clip-text py-1 text-3xl font-bold text-transparent dark:from-accent dark:via-cyan-300 dark:to-accent sm:text-4xl md:text-5xl">
               Hi, I&apos;m Muhammad Rayan
             </h1>
           </FadeUp>
@@ -51,7 +51,8 @@ export default function AboutHero() {
               <Link href="/projects" className="underline underline-offset-4">
                 <span className="text-accent">projects</span>
               </Link>{" "}
-              showcasing my expertise in Flutter, Python, Full Stack Development, and UI/UX Design.
+              showcasing my expertise in Flutter, Python, Full Stack
+              Development, and UI/UX Design.
             </p>
           </FadeUp>
           <FadeRight

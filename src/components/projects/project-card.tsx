@@ -27,7 +27,7 @@ export default function ProjectCard(props: ProjectCardProps) {
         stiffness: 200,
         damping: 20,
       }}
-      className="w-full overflow-hidden rounded-xl border border-accent/20 bg-background/60 backdrop-blur-md shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-accent/10 hover:border-accent/40 dark:bg-zinc-900/60 dark:border-zinc-800 dark:hover:border-accent/30 dark:hover:shadow-accent/5"
+      className="w-full overflow-hidden rounded-xl border border-accent/20 bg-background/60 shadow-lg backdrop-blur-md transition-all duration-300 hover:border-accent/40 hover:shadow-xl hover:shadow-accent/10 dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-accent/30 dark:hover:shadow-accent/5"
     >
       <Corosel images={props.imageUrl} aspectRatio={2.1} />
       <div className="p-3 text-foreground sm:p-4">

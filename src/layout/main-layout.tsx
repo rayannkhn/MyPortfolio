@@ -10,7 +10,7 @@ import { classNames } from "@/utility/classNames";
 
 const FloatingParticles = dynamic(
   () => import("@/components/floating-particles"),
-  { ssr: false }
+  { ssr: false },
 );
 
 const inter = Inter({
@@ -29,7 +29,7 @@ export default function MainLayout(props: MainLayoutProps) {
       <div className={classNames("relative min-h-screen", inter.className)}>
         {/* ── Drifting dot-grid layer ─────────────────────── */}
         <div
-          className="pointer-events-none fixed inset-0 -z-30 bg-dot-grid animate-drift-grid opacity-60 dark:opacity-40"
+          className="bg-dot-grid animate-drift-grid pointer-events-none fixed inset-0 -z-30 opacity-60 dark:opacity-40"
           aria-hidden
         />
 
@@ -37,13 +37,16 @@ export default function MainLayout(props: MainLayoutProps) {
         <FloatingParticles />
 
         {/* ── Soft glow blobs ─────────────────────────────── */}
-        <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden" aria-hidden>
+        <div
+          className="pointer-events-none fixed inset-0 -z-20 overflow-hidden"
+          aria-hidden
+        >
           {/* left blob – accent teal */}
-          <div className="absolute -left-[8%] top-[5%] h-[28vw] w-[28vw] min-h-[260px] min-w-[260px] rounded-full bg-accent/20 blur-[100px] animate-blob-1" />
+          <div className="animate-blob-1 absolute -left-[8%] top-[5%] h-[28vw] min-h-[260px] w-[28vw] min-w-[260px] rounded-full bg-accent/20 blur-[100px]" />
           {/* right blob – indigo/purple */}
-          <div className="absolute -right-[6%] top-[28%] h-[32vw] w-[32vw] min-h-[280px] min-w-[280px] rounded-full bg-indigo-500/15 dark:bg-purple-500/15 blur-[110px] animate-blob-2" />
+          <div className="bg-indigo-500/15 dark:bg-purple-500/15 animate-blob-2 absolute -right-[6%] top-[28%] h-[32vw] min-h-[280px] w-[32vw] min-w-[280px] rounded-full blur-[110px]" />
           {/* centre-bottom blob – emerald */}
-          <div className="absolute left-[28%] bottom-[8%] h-[22vw] w-[22vw] min-h-[200px] min-w-[200px] rounded-full bg-emerald-400/12 dark:bg-emerald-500/8 blur-[90px] animate-blob-3" />
+          <div className="bg-emerald-400/12 dark:bg-emerald-500/8 animate-blob-3 absolute bottom-[8%] left-[28%] h-[22vw] min-h-[200px] w-[22vw] min-w-[200px] rounded-full blur-[90px]" />
         </div>
 
         <Navbar routes={routes} />

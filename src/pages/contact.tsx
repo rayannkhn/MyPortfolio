@@ -46,7 +46,8 @@ export default function Contact() {
       setToastState({
         type: "failure",
         value: true,
-        message: "Oops! Unable to send email. Try rayannkhn0@gmail.com directly.",
+        message:
+          "Oops! Unable to send email. Try rayannkhn0@gmail.com directly.",
       });
     }
     setIsSendingMail(false);
@@ -61,7 +62,8 @@ export default function Contact() {
         openGraph={{
           url: `${siteMetadata.siteUrl}/contact`,
           title: "Contact | Muhammad Rayan",
-          description: "Get in touch with Muhammad Rayan for software development, freelance projects, or just to say hi.",
+          description:
+            "Get in touch with Muhammad Rayan for software development, freelance projects, or just to say hi.",
           siteName: siteMetadata.siteName,
           type: "website",
         }}
@@ -78,35 +80,60 @@ export default function Contact() {
               Let&apos;s talk
             </h1>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-              I&apos;m currently looking for new opportunities. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
+              I&apos;m currently looking for new opportunities. Whether you have
+              a question or just want to say hi, I&apos;ll try my best to get
+              back to you!
             </p>
-            
+
             <div className="mt-8 flex flex-col gap-4">
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">Email</h3>
-                <a href={`mailto:${siteMetadata.email}`} className="text-base font-medium text-foreground hover:text-accent">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
+                  Email
+                </h3>
+                <a
+                  href={`mailto:${siteMetadata.email}`}
+                  className="text-base font-medium text-foreground hover:text-accent"
+                >
                   {siteMetadata.email}
                 </a>
               </div>
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">Location</h3>
-                <p className="text-base font-medium text-foreground">Peshawar, Pakistan</p>
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
+                  Location
+                </h3>
+                <p className="text-base font-medium text-foreground">
+                  Peshawar, Pakistan
+                </p>
               </div>
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">GitHub</h3>
-                <a href="https://github.com/rayannkhn" target="_blank" rel="noreferrer" className="text-base font-medium text-foreground hover:text-accent">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
+                  GitHub
+                </h3>
+                <a
+                  href="https://github.com/rayannkhn"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base font-medium text-foreground hover:text-accent"
+                >
                   github.com/rayannkhn
                 </a>
               </div>
               <div>
-                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">LinkedIn</h3>
-                <a href="https://linkedin.com/in/muhammad-rayan" target="_blank" rel="noreferrer" className="text-base font-medium text-foreground hover:text-accent">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-accent">
+                  LinkedIn
+                </h3>
+                <a
+                  href="https://linkedin.com/in/muhammad-rayan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base font-medium text-foreground hover:text-accent"
+                >
                   linkedin.com/in/muhammad-rayan
                 </a>
               </div>
             </div>
           </div>
-          
+
           <div className="flex-1 rounded-2xl border border-accent/20 bg-background/50 p-6 shadow-lg backdrop-blur-md dark:bg-zinc-900/50 sm:p-8">
             <ContactForm
               isSubmitting={isSendingMail}

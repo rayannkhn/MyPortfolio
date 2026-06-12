@@ -127,14 +127,18 @@ export function cursorTrail(props: CursorTrail) {
   let clickParticles: ClickParticle[] = [];
 
   function spawnParticles(x: number, y: number) {
-    const rawColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-    const formattedColor = rawColor ? rawColor.split(/\s+/).join(",") : "183, 63%, 40%";
+    const rawColor = getComputedStyle(document.documentElement)
+      .getPropertyValue("--accent")
+      .trim();
+    const formattedColor = rawColor
+      ? rawColor.split(/\s+/).join(",")
+      : "183, 63%, 40%";
     const colors = [
       `hsla(${formattedColor}, 0.95)`,
       `hsla(${formattedColor}, 0.75)`,
       `hsla(${formattedColor}, 0.55)`,
       `hsla(0, 0%, 100%, 0.95)`, // bright white sparkle
-      `hsla(43, 100%, 70%, 0.9)`,  // golden sparkle
+      `hsla(43, 100%, 70%, 0.9)`, // golden sparkle
       `hsla(180, 100%, 80%, 0.9)`, // cyan/teal highlight
     ];
 
@@ -165,7 +169,7 @@ export function cursorTrail(props: CursorTrail) {
       ctx.globalCompositeOperation = "lighter";
       ctx.strokeStyle = color || accentColor;
       ctx.lineWidth = 1;
-      
+
       for (let x: Line, t = 0; t < AnimationFeature.trails; t++) {
         if (newLines[t] !== undefined) {
           x = newLines[t];
